@@ -100,9 +100,9 @@
     <div class="logo">Pro<span class="destaque">Animal</span></div>
     <nav>
       <a href="index.html">Home</a>
-      <a href="cadastro.html">Cadastrar</a>
-      <a href="gerenciar.html">Gerenciar</a>
-      <a href="campanhas-gerenciar.html" class="ativo">Campanhas</a>
+      <a href="cadastro.html" >Cadastrar</a>
+      <a href="gerenciar.html">Gerenciar Animais</a>
+      <a href="gerenciaCampanha.html" class="ativo">Gerenciar Campanhas</a>
     </nav>
   </header>
 
@@ -119,8 +119,9 @@
       <label for="campo-descricao">Descrição</label>
       <textarea id="campo-descricao" rows="4"></textarea>
 
-      <label for="campo-foto">URL da foto</label>
-      <input type="url" id="campo-foto" placeholder="https://...">
+      <label for="campo-foto">Foto da campanha</label>
+      <input type="file" id="campo-foto" accept="image/*">
+      <img id="preview-foto" alt="Prévia da foto" style="max-width: 220px; border-radius: 8px; margin-top: 8px;" hidden>
 
       <label for="campo-link">Link da rifa (opcional)</label>
       <input type="url" id="campo-link" placeholder="https://...">
