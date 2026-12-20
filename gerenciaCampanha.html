@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProAnimal - Gerenciar Campanhas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .lista-campanhas {
+      list-style: none;
+      text-align: left;
+    }
+
+    .lista-campanhas li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .lista-campanhas .info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lista-campanhas .info small {
+      color: #777;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secundario,
+    .btn-perigo {
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secundario {
+      background-color: #4B5F34;
+      color: #F2E8D5;
+    }
+
+    .btn-perigo {
+      background-color: #C0392B;
+      color: #F2E8D5;
+    }
+
+    .form-cadastro textarea {
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-acoes {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .form-acoes button {
+      flex: 1;
+    }
+
+    .campanhas-admin {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .campanhas-admin h2 {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin: 40px 0 12px;
+      color: #4B5F34;
+    }
+
+    .card-lista {
+      background-color: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      padding: 16px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="logo">Pro<span class="destaque">Animal</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cadastro.html">Cadastrar</a>
+      <a href="gerenciar.html">Gerenciar</a>
+      <a href="campanhas-gerenciar.html" class="ativo">Campanhas</a>
+    </nav>
+  </header>
+
+  <main class="campanhas-admin">
+    <h1>GERENCIAR CAMPANHAS</h1>
+    <button id="btn-sair" class="link-voltar" style="background:none; border:none; cursor:pointer;">Sair</button>
+
+    <form id="form-campanha" class="form-cadastro">
+      <input type="hidden" id="campo-id">
+
+      <label for="campo-titulo">Título</label>
+      <input type="text" id="campo-titulo" maxlength="150" required>
+
+      <label for="campo-descricao">Descrição</label>
+      <textarea id="campo-descricao" rows="4"></textarea>
+
+      <label for="campo-foto">URL da foto</label>
+      <input type="url" id="campo-foto" placeholder="https://...">
+
+      <label for="campo-link">Link da rifa (opcional)</label>
+      <input type="url" id="campo-link" placeholder="https://...">
+
+      <label for="campo-meta">Meta (R$)</label>
+      <input type="number" id="campo-meta" min="0" step="0.01" required>
+
+      <label for="campo-inicio">Data de início</label>
+      <input type="date" id="campo-inicio">
+
+      <label for="campo-fim">Data de fim</label>
+      <input type="date" id="campo-fim">
+
+      <label for="campo-ativa">Situação</label>
+      <select id="campo-ativa">
+        <option value="true">Ativa</option>
+        <option value="false">Anterior</option>
+      </select>
+
+      <div class="form-acoes">
+        <button type="submit" id="btn-salvar">CADASTRAR</button>
+        <button type="button" id="btn-cancelar" class="btn-secundario escondido">CANCELAR</button>
+      </div>
+    </form>
+
+    <p id="msg-status" class="msg-status"></p>
+
+    <h2>CAMPANHAS CADASTRADAS</h2>
+    <div class="card-lista">
+      <ul class="lista-campanhas" id="lista-campanhas">
+        <li class="carregando">Carregando campanhas...</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <p class="rodape-endereco">
+        📍 São Carlos - SP - Brasil
+      </p>
+
+      <div class="rodape-redes">
+        <a href="https://www.instagram.com/proanimalsaocarlos/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2.2.27 2.7.46.6.24 1.1.55 1.6 1.02.5.5.8 1 .96 1.6.2.5.4 1.5.47 2.7.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.27 2.2-.46 2.7-.24.6-.55 1.1-1.02 1.6-.5.5-1 .8-1.6.96-.5.2-1.5.4-2.7.47-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2.2-.27-2.7-.46-.6-.24-1.1-.55-1.6-1.02-.5-.5-.8-1-.96-1.6-.2-.5-.4-1.5-.47-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.27-2.2.46-2.7.24-.6.55-1.1 1.02-1.6.5-.5 1-.8 1.6-.96.5-.2 1.5-.4 2.7-.47C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.530 0-4.77.07-1 .05-1.5.2-1.9.35-.5.19-.85.42-1.22.79-.37.37-.6.72-.79 1.22-.15.4-.3.9-.35 1.9C2.9 8.47 2.9 8.85 2.9 12s0 3.53.07 4.77c.05 1 .2 1.5.35 1.9.19.5.42.85.79 1.22.37.37.72.6 1.22.79.4.15.9.3 1.9.35 1.24.07 1.62.07 4.77.07s3.53 0 4.77-.07c1-.05 1.5-.2 1.9-.35.5-.19.85-.42 1.22-.79.37-.37.6-.72.79-1.22.15-.4.3-.9.35-1.9.07-1.24.07-1.62.07-4.77s0-3.53-.07-4.77c-.05-1-.2-1.5-.35-1.9-.19-.5-.42-.85-.79-1.22a3.26 3.26 0 0 0-1.22-.79c-.4-.15-.9-.3-1.9-.35C15.53 4 15.15 4 12 4z"/>
+            <path d="M12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+            <circle cx="17.4" cy="6.6" r="1.1"/>
+          </svg>
+        </a>
+
+        <a href="https://www.facebook.com/proanimalsaocarlos/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M13.5 21v-7.7h2.6l.4-3h-3v-1.9c0-.9.25-1.5 1.55-1.5H16.6V4.2c-.27-.04-1.2-.1-2.28-.1-2.26 0-3.8 1.38-3.8 3.9v2.2H8v3h2.5V21h3z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/gerenciaCampanha.js"></script>
+</body>
+</html>
